@@ -17,28 +17,32 @@ public class IntakePivotSim {
   private final double armMassKg = Units.lbsToKilograms(8.0);
   private final double moi = SingleJointedArmSim.estimateMOI(armLength, armMassKg);
 
+  private final double initialAngle = Units.degreesToRadians(90);
+  // Encoder zero is horizontal, while the sim arm angle is measured from horizontal.
+  private final double encoderZeroAngle = Units.degreesToRadians(0);
+
   public IntakePivotSim(TalonFX motor) {
     motorSim = motor.getSimState();
     motorSim.setMotorType(TalonFXSimState.MotorType.KrakenX60);
 
-    // pitch 0 to 120 when actuated
+    // Model the full travel around the horizontal zero: 0° is horizontal, 90° is raised.
     sim =
         new SingleJointedArmSim(
             DCMotor.getKrakenX60(1),
             gearRatio,
             moi,
             armLength,
-            Units.degreesToRadians(0),
+            Units.degreesToRadians(-30),
             Units.degreesToRadians(120),
             false,
-            Units.degreesToRadians(0));
+            initialAngle);
   }
 
   public void periodic() {
     sim.setInputVoltage(Math.clamp(motorSim.getMotorVoltage(), -12, 12));
     sim.update(0.02);
 
-    double motorPosition = sim.getAngle() / (Math.PI * 2) * gearRatio;
+    double motorPosition = (sim.getAngle() - encoderZeroAngle) / (Math.PI * 2) * gearRatio;
     motorSim.setRawRotorPosition(motorPosition);
 
     double motorVelocity = sim.getVelocity() / (Math.PI * 2) * gearRatio;

@@ -35,7 +35,7 @@ public class IntakePivot implements Mechanism {
   private final int canID = 30;
   // Three stage, 60:16, 70:18, 42:10 reductions (~61:1)
   private final double gearRatio = (60.0 / 16.0) * (70.0 / 18.0) * (42.0 / 10.0);
-  private final double kP = 0.3;
+  private final double kP = 30;
   private final double kI = 0;
   private final double kD = 0;
   private final double kS = 0;
@@ -113,6 +113,7 @@ public class IntakePivot implements Mechanism {
         positionSignal, velocitySignal, voltageSignal, statorCurrentSignal, temperatureSignal);
 
     table.log("Position", Rotations.of(getPosition()));
+    table.log("Angle (degrees)", Units.rotationsToDegrees(getPosition()));
     table.log("Velocity", RotationsPerSecond.of(getVelocity()));
     table.log("Voltage", Volts.of(getVoltage()));
     table.log("Current", Amps.of(getCurrent()));
@@ -134,6 +135,10 @@ public class IntakePivot implements Mechanism {
   public double getPosition() {
     return positionSignal.getValueAsDouble();
   }
+
+  // public double getAngleDegrees() {
+  //   return positionSignal.getValue()
+  // }
 
   /** @return Velocity in rotations per second */
   public double getVelocity() {
