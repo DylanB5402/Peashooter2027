@@ -12,8 +12,8 @@
       "incKey": 550
     }],
     "axisCount": 3,
-    "buttonCount": 5,
-    "buttonKeys": [551, 563, 552, 565, 548],
+    "buttonCount": 10,
+    "buttonKeys": [551, 563, 552, 565, -1, -1, -1, -1, -1, 548],
     "povConfig": [{
       "keyDown": 614,
       "keyDownLeft": 613,
