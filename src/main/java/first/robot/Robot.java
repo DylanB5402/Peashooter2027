@@ -5,8 +5,8 @@
 package first.robot;
 
 import first.robot.mechanisms.Drive;
+import first.robot.mechanisms.Hood;
 import first.robot.mechanisms.IntakePivot;
-import first.robot.simulation.HoodSim;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
@@ -18,22 +18,22 @@ import org.wpilib.telemetry.Telemetry;
 public class Robot extends OpModeRobot {
   public final Drive drive;
   public final IntakePivot intakePivot;
-  public final HoodSim hoodSim;
+  public final Hood hood;
 
   public Robot() {
     drive = new Drive();
     intakePivot = new IntakePivot();
-    hoodSim = new HoodSim();
+    hood = new Hood();
   }
 
   @Override
   public void robotPeriodic() {
     drive.periodic();
     intakePivot.periodic();
-    hoodSim.periodic();
+    hood.periodic();
 
     // AdvantageScope component order matches assets/Robot_Peashooter (hood, intake)
-    Telemetry.log("ComponentPoses", new Pose3d[] {hoodSim.getPose(), intakePivot.getPose()});
+    Telemetry.log("ComponentPoses", new Pose3d[] {hood.getPose(), intakePivot.getPose()});
 
     Scheduler.getDefault().run();
     Epilogue.update(this);
