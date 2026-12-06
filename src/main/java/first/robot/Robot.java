@@ -6,6 +6,10 @@ package first.robot;
 
 import first.robot.mechanisms.Drive;
 import first.robot.mechanisms.Hood;
+import first.robot.mechanisms.Indexer;
+import first.robot.mechanisms.Intake;
+import first.robot.mechanisms.Kicker;
+import first.robot.mechanisms.Shooter;
 import first.robot.mechanisms.IntakePivot;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
@@ -19,11 +23,19 @@ public class Robot extends OpModeRobot {
   public final Drive drive;
   public final IntakePivot intakePivot;
   public final Hood hood;
+  public final Indexer indexer;
+  public final Intake intake;
+  public final Kicker kicker;
+  public final Shooter shooter;
 
   public Robot() {
     drive = new Drive();
     intakePivot = new IntakePivot();
     hood = new Hood();
+    indexer = new Indexer();
+    intake = new Intake();
+    kicker = new Kicker();
+    shooter = new Shooter();
   }
 
   @Override
@@ -31,6 +43,10 @@ public class Robot extends OpModeRobot {
     drive.periodic();
     intakePivot.periodic();
     hood.periodic();
+    indexer.periodic();
+    intake.periodic();
+    kicker.periodic();
+    shooter.periodic();
 
     // AdvantageScope component order matches assets/Robot_Peashooter (hood, intake)
     Telemetry.log("ComponentPoses", new Pose3d[] {hood.getPose(), intakePivot.getPose()});
