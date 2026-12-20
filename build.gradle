@@ -90,7 +90,7 @@ wpi.sim.addGui().defaultEnabled = false
 wpi.sim.addWebsocketsServer().defaultEnabled = true
 wpi.sim.addDriverstation()
 
-application.mainClass = ROBOT_MAIN_CLASSa
+application.mainClass = ROBOT_MAIN_CLASS
 
 deployArtifact.configureApplication(application)
 wpi.java.configureApplication(application)

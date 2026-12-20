@@ -11,6 +11,7 @@ import first.robot.mechanisms.Intake;
 import first.robot.mechanisms.Kicker;
 import first.robot.mechanisms.Shooter;
 import first.robot.mechanisms.IntakePivot;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
@@ -20,6 +21,15 @@ import org.wpilib.telemetry.Telemetry;
 
 @Logged
 public class Robot extends OpModeRobot {
+  private static final double INTAKE_DOWN_ROTATIONS = 0.0;
+  private static final double INTAKE_UP_ROTATIONS = 0.25;
+  private static final double HOOD_DOWN_ROTATIONS = 0.0;
+  private static final double HOOD_UP_ROTATIONS = -30.0 / 360.0;
+  private static final double SHOOTER_RPS = 44.0;
+  private static final double KICKER_RPS = 50.0;
+  private static final double INDEXER_VOLTS = 6.0;
+  private static final double INTAKE_VOLTS = -6.0;
+
   public final Drive drive;
   public final IntakePivot intakePivot;
   public final Hood hood;
@@ -36,6 +46,21 @@ public class Robot extends OpModeRobot {
     intake = new Intake();
     kicker = new Kicker();
     shooter = new Shooter();
+
+    CommandXboxController controller = new CommandXboxController(0);
+    drive.setDefaultCommand(drive.getDriveCommand(controller));
+    // Simulator keyboard: F/A, R/B, G/X, T/Y, C/left bumper.
+    controller.a().onTrue(intakePivot.setPosition(INTAKE_DOWN_ROTATIONS));
+    controller.b().onTrue(intakePivot.setPosition(INTAKE_UP_ROTATIONS));
+    controller.x().onTrue(hood.setPosition(HOOD_DOWN_ROTATIONS));
+    controller.y().onTrue(hood.setPosition(HOOD_UP_ROTATIONS));
+    controller.leftBumper().whileTrue(
+        shooter.setVelocity(SHOOTER_RPS)
+            .alongWith(
+                kicker.setVelocity(KICKER_RPS),
+                indexer.setVoltage(INDEXER_VOLTS),
+                intake.setVoltage(INTAKE_VOLTS))
+            .withAutomaticName());
   }
 
   @Override

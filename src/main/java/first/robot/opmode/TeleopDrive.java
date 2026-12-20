@@ -8,9 +8,7 @@ package first.robot.opmode;
 import first.robot.Robot;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.opmode.PeriodicOpMode;
-import org.wpilib.opmode.Teleop;
 
-@Teleop
 public class TeleopDrive extends PeriodicOpMode {
   private static final double INTAKE_DOWN_ROTATIONS = 0.0;
   private static final double INTAKE_UP_ROTATIONS = 0.25;

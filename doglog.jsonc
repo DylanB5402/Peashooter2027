@@ -1,0 +1,25 @@
+{
+	"$schema": "https://doglog.studio/doglog.schema.json",
+	"robots": [
+		{
+			"name": "Peashooter",
+			// Path to the 3D model to use for the robot chassis
+			"model": "assets/Robot_Peashooter/model.glb",
+			// Offset to map from CAD coordinates to robot coordinates
+			"mount": { "roll": 90 },
+			// Mechanisms and moving parts on the robot
+			"parts": {
+				"Part 0": {
+					"model": "assets/Robot_Peashooter/model_0.glb",
+					// The pivot location in robot-relative coordinates
+					"origin": { "x": 0.015, "y": 0.065, "z": 0.01, "yaw": 90 }
+				},
+				"Part 1": {
+					"model": "assets/Robot_Peashooter/model_1.glb",
+					// The pivot location in robot-relative coordinates
+					"origin": { "x": -0.37, "y": 0.209751, "z": 0.194948, "roll": 180, "pitch": 55, "yaw": -90 }
+				}
+			}
+		}
+	]
+}
